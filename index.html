@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منشئ الشهادات - مدرسة تحفيظ القرآن بالبجادية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #195d48; 
+            --text-dark: #333;
+            --standard-gap: 12px; 
+        }
+
+        body {
+            font-family: 'Amiri', serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            width: 100%;
+            max-width: 950px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            font-family: sans-serif;
+            box-sizing: border-box;
+        }
+
+        .controls select, .controls input, .checkbox-group {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Amiri', serif;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f9f9f9;
+            cursor: pointer;
+        }
+
+        .print-btn {
+            grid-column: 1 / -1;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .certificate-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding-bottom: 50px;
+            overflow: hidden;
+        }
+
+        .certificate-container {
+            width: 1000px;
+            height: 707px;
+            background-image: url('https://up6.cc/2026/01/176952969213591.png');
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            position: relative;
+            background-color: white;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* تعديل: إنزال نقطة بداية البيانات لتصبح 270px */
+        .cert-data {
+            position: absolute;
+            width: 100%;
+            top: 270px; 
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cert-data p, .cert-data div {
+            margin: 0;
+            margin-bottom: var(--standard-gap);
+        }
+
+        .intro-text { font-size: 28px; color: var(--text-dark); line-height: 1.2; }
+        .student-name { font-size: 55px; color: var(--primary-color); font-weight: bold; margin: 5px 0 !important; }
+        .class-text { font-size: 24px; color: var(--text-dark); }
+        .appreciation-body { font-size: 24px; line-height: 1.4; width: 85%; color: #444; }
+        .closing-text { font-size: 22px; color: var(--primary-color); font-weight: bold; margin-bottom: 0 !important; }
+
+        .footer-info {
+            position: absolute;
+            bottom: 50px; 
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 60px;
+            box-sizing: border-box;
+        }
+
+        .sig-box { text-align: center; width: 250px; }
+        .sig-title { font-weight: bold; font-size: 22px; color: #555; }
+        .sig-name { font-size: 24px; color: var(--primary-color); margin-top: 5px; font-weight: bold; }
+
+        .date-text { 
+            position: absolute; 
+            bottom: 15px; 
+            width: 100%; 
+            text-align: center; 
+            font-size: 16px; 
+            color: #777; 
+        }
+
+        @page { size: A4 landscape; margin: 0; }
+        @media print {
+            .controls { display: none !important; }
+            body { padding: 0 !important; margin: 0 !important; background: white; height: 100vh; overflow: hidden; }
+            .certificate-wrapper { padding: 0 !important; margin: 0 !important; width: 100% !important; height: 100% !important; display: block; }
+            .certificate-container { box-shadow: none !important; width: 100vw !important; height: 100vh !important; margin: 0 !important; transform: scale(1) !important; }
+        }
+
+        @media (max-width: 1024px) {
+            .certificate-container { transform: scale(0.7); transform-origin: top center; }
+            .certificate-wrapper { height: 520px; }
+        }
+        @media (max-width: 650px) {
+            .certificate-container { transform: scale(0.35); }
+            .certificate-wrapper { height: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <select id="in-intro-type" class="save">
+            <option value="يسر إدارة مدرسة">صيغة: يسر إدارة مدرسة</option>
+            <option value="يتقدم الأستاذ بخالص الشكر والتقدير">صيغة: يتقدم الأستاذ بخالص الشكر</option>
+        </select>
+        <input type="text" id="in-school-name" placeholder="اسم المدرسة" class="save" value="تحفيظ القرآن بالبجادية">
+        <input type="text" id="in-student-name" placeholder="اسم الطالب/ة" class="save">
+        <input type="text" id="in-class" placeholder="الصف" class="save">
+        <input type="text" id="in-year-text" placeholder="العام الدراسي" class="save" value="١٤٤٧ هـ">
+        
+        <select id="in-reason-select" class="save">
+            <option value="تفوق_ف1">لتفوقه في جميع المواد خلال الفصل الدراسي الأول</option>
+            <option value="تفوق_ف2">لتفوقه في جميع المواد خلال الفصل الدراسي الثاني</option>
+            <option value="custom">لتميزه في مادة محددة</option>
+        </select>
+
+        <div id="custom-reason-group" style="display:none; grid-column: span 1; display: flex; gap: 5px;">
+            <input type="text" id="in-subject" placeholder="اسم المادة" class="save" style="flex:2;">
+            <select id="in-semester-sub" class="save" style="flex:1;">
+                <option value="الفصل الدراسي الأول">الفصل الأول</option>
+                <option value="الفصل الدراسي الثاني">الفصل الثاني</option>
+            </select>
+        </div>
+        
+        <select id="in-title-select" class="save">
+            <option value="مدير المدرسة">مدير المدرسة</option>
+            <option value="معلم المادة">معلم المادة</option>
+        </select>
+        <input type="text" id="in-manager-name" placeholder="الاسم الكامل" class="save">
+        <label class="checkbox-group">
+            <input type="checkbox" id="in-stamp-toggle" checked class="save"> إظهار الختم
+        </label>
+        <input type="date" id="in-date-picker" class="save">
+        <button class="print-btn" onclick="window.print()">طباعة الشهادة (A4)</button>
+    </div>
+
+    <div class="certificate-wrapper">
+        <div class="certificate-container" id="cert">
+            <div class="cert-data">
+                <p class="intro-text">
+                    <span id="out-intro-prefix">يسر إدارة مدرسة</span> 
+                    <span id="out-school">..........</span>
+                </p>
+                <p class="intro-text" id="out-intro-second">أن تتقدم بوافر الشكر والتقدير</p>
+                <div class="student-name">للطالب: <span id="out-name">..........</span></div>
+                <p class="class-text">بالصف: <span id="out-class">..........</span></p>
+                <p class="appreciation-body" id="out-message">وذلك لتفوقه في جميع المواد الدراسية خلال الفصل الدراسي الأول لعام ١٤٤٧ هـ</p>
+                <p class="closing-text">مع تمنياتنا لك بدوام التوفيق والنجاح</p>
+            </div>
+            <div class="footer-info">
+                <div class="sig-box" id="stamp-box"><div class="sig-title">ختم المدرسة</div></div>
+                <div class="sig-box">
+                    <div class="sig-title" id="out-title">مدير المدرسة</div>
+                    <div class="sig-name" id="out-manager">..........</div>
+                </div>
+            </div>
+            <div class="date-text" id="out-date">حرر بتاريخ: ..........</div>
+        </div>
+    </div>
+
+    <script>
+        const controls = document.querySelectorAll('.save');
+        const elements = {
+            introPrefix: document.getElementById('out-intro-prefix'),
+            introSecond: document.getElementById('out-intro-second'),
+            school: document.getElementById('out-school'),
+            name: document.getElementById('out-name'),
+            class: document.getElementById('out-class'),
+            message: document.getElementById('out-message'),
+            title: document.getElementById('out-title'),
+            manager: document.getElementById('out-manager'),
+            date: document.getElementById('out-date'),
+            stamp: document.getElementById('stamp-box'),
+            customGroup: document.getElementById('custom-reason-group')
+        };
+
+        function refresh() {
+            const data = {};
+            controls.forEach(c => data[c.id] = c.type === 'checkbox' ? c.checked : c.value);
+
+            elements.introPrefix.innerText = data['in-intro-type'];
+            if (data['in-intro-type'] === "يتقدم الأستاذ بخالص الشكر والتقدير") {
+                elements.introSecond.innerText = ""; 
+                elements.school.innerText = "";
+            } else {
+                elements.introSecond.innerText = "أن تتقدم بوافر الشكر والتقدير";
+                elements.school.innerText = data['in-school-name'] || "..........";
+            }
+
+            elements.name.innerText = data['in-student-name'] || "..........";
+            elements.class.innerText = data['in-class'] || "..........";
+            elements.title.innerText = data['in-title-select'];
+            elements.manager.innerText = data['in-manager-name'] || "..........";
+            elements.stamp.style.opacity = data['in-stamp-toggle'] ? "1" : "0";
+
+            const year = data['in-year-text'];
+            if (data['in-reason-select'] === 'custom') {
+                elements.customGroup.style.display = 'flex';
+                elements.message.innerText = `وذلك لتميزه في مادة (${data['in-subject'] || 'المواد'}) خلال ${data['in-semester-sub']} لعام ${year}`;
+            } else {
+                elements.customGroup.style.display = 'none';
+                const sem = data['in-reason-select'] === 'تفوق_ف1' ? "الأول" : "الثاني";
+                elements.message.innerText = `وذلك لتفوقه في جميع المواد الدراسية خلال الفصل الدراسي ${sem} لعام ${year}`;
+            }
+
+            if (data['in-date-picker']) {
+                const hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+                    day: 'numeric', month: 'long', year: 'numeric'
+                }).format(new Date(data['in-date-picker']));
+                elements.date.innerText = `حرر بتاريخ: ${hijri}`;
+            }
+        }
+
+        window.onload = () => {
+            document.getElementById('in-date-picker').value = new Date().toISOString().split('T')[0];
+            refresh();
+        };
+        controls.forEach(c => c.addEventListener('input', refresh));
+    </script>
+</body>
+</html>
